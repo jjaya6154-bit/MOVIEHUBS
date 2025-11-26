@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineHub - Multi-Language Movie & Theatre Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --light: #f5f5f5;
+            --dark: #0d0d1a;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--highlight);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--highlight);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #d63a55;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.8), rgba(22, 33, 62, 0.9)), url('https://images.unsplash.com/photo-1489599809505-f2d4cbd5a0c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Search Container */
+        .search-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .form-control {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--highlight);
+        }
+
+        /* Language Filter */
+        .language-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+        }
+
+        .language-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .language-btn.active {
+            background-color: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .language-btn:hover:not(.active) {
+            background-color: #f0f0f0;
+        }
+
+        /* Movies Grid */
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .movie-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .movie-image {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .movie-content {
+            padding: 1.5rem;
+        }
+
+        .movie-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .movie-description {
+            margin-bottom: 1.5rem;
+            color: #555;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .movie-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .movie-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+        /* Trailer Button */
+        .trailer-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .trailer-btn:hover {
+            background: var(--highlight);
+            transform: scale(1.1);
+        }
+
+        /* Favorite Button */
+        .favorite-btn {
+            position: absolute;
+            top: 60px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .favorite-btn:hover {
+            background: var(--highlight);
+            transform: scale(1.1);
+        }
+
+        /* Theatres Section */
+        .theatres-section {
+            margin: 4rem 0;
+        }
+
+        .theatres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .theatre-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .theatre-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .theatre-content {
+            padding: 1.5rem;
+        }
+
+        .theatre-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .theatre-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .theatre-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .amenity {
+            background-color: #f0f0f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: var(--secondary);
+            color: white;
+            padding: 4rem 2rem;
+            margin: 3rem 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--highlight);
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Offers Section */
+        .offers-section {
+            margin: 4rem 0;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .offer-card {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+        }
+
+        .offer-badge {
+            background: var(--highlight);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--highlight);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--highlight);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 2rem auto;
+            width: 90%;
+            max-width: 1000px;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: modalFade 0.3s;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        /* Trailer Modal */
+        .trailer-modal {
+            max-width: 900px;
+        }
+
+        .trailer-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .trailer-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Sign In Page */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 2rem;
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h1 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .auth-form .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+
+        .auth-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .forgot-password {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+        }
+
+        .auth-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            z-index: 3000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <span>CineHub</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" data-page="home">Movies</a></li>
+                    <li><a href="#" data-page="theatres">Theatres</a></li>
+                    <li><a href="#" data-page="events">Events</a></li>
+                    <li><a href="#" data-page="offers">Offers</a></li>
+                    <li><a href="#" data-page="gift-cards">Gift Cards</a></li>
+                    <li><a href="#" data-page="corporates">Corporates</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="sign-in-btn">Sign In</button>
+                <button class="btn btn-primary" id="sign-up-btn">Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- Home Page -->
+        <section id="home-page">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Book Movie Tickets Across 100+ Theatres</h1>
+                    <p>Discover films in Tamil, Malayalam, Hindi, Kannada, Telugu, Marathi and more</p>
+                    <div class="search-container">
+                        <form class="search-form">
+                            <div class="form-group">
+                                <label for="search">Search Movies</label>
+                                <input type="text" id="search" class="form-control" placeholder="Movie name, actor, director...">
+                            </div>
+                            <div class="form-group">
+                                <label for="location">City</label>
+                                <input type="text" id="location" class="form-control" placeholder="Enter your city">
+                            </div>
+                            <div class="form-group">
+                                <label for="date">Date</label>
+                                <input type="date" id="date" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="language">Language</label>
+                                <select id="language" class="form-control">
+                                    <option value="">All Languages</option>
+                                    <option value="tamil">Tamil</option>
+                                    <option value="malayalam">Malayalam</option>
+                                    <option value="hindi">Hindi</option>
+                                    <option value="kannada">Kannada</option>
+                                    <option value="telugu">Telugu</option>
+                                    <option value="marathi">Marathi</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>&nbsp;</label>
+                                <button type="submit" class="btn btn-primary">Search</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Content -->
+            <div class="container">
+                <!-- Language Filter -->
+                <div class="language-filter">
+                    <button class="language-btn active" data-language="all">
+                        <i class="fas fa-globe"></i> All Languages
+                    </button>
+                    <button class="language-btn" data-language="tamil">
+                        <i class="fas fa-language"></i> Tamil
+                    </button>
+                    <button class="language-btn" data-language="malayalam">
+                        <i class="fas fa-language"></i> Malayalam
+                    </button>
+                    <button class="language-btn" data-language="hindi">
+                        <i class="fas fa-language"></i> Hindi
+                    </button>
+                    <button class="language-btn" data-language="kannada">
+                        <i class="fas fa-language"></i> Kannada
+                    </button>
+                    <button class="language-btn" data-language="telugu">
+                        <i class="fas fa-language"></i> Telugu
+                    </button>
+                    <button class="language-btn" data-language="marathi">
+                        <i class="fas fa-language"></i> Marathi
+                    </button>
+                </div>
+
+                <!-- Movies Grid -->
+                <h2 class="section-title">Now Showing</h2>
+                <div class="movies-grid" id="movies-container">
+                    <!-- Movies will be dynamically loaded here -->
+                </div>
+
+                <!-- Offers Section -->
+                <div class="offers-section">
+                    <h2 class="section-title">Special Offers</h2>
+                    <div class="offers-grid">
+                        <div class="offer-card">
+                            <div class="offer-badge">HOT DEAL</div>
+                            <h3>50% OFF</h3>
+                            <p>On your first booking with CineHub</p>
+                            <small>Use code: WELCOME50</small>
+                        </div>
+                        <div class="offer-card">
+                            <div class="offer-badge">WEEKEND SPECIAL</div>
+                            <h3>Buy 1 Get 1 Free</h3>
+                            <p>Every Friday & Saturday</p>
+                            <small>Valid on all movies</small>
+                        </div>
+                        <div class="offer-card">
+                            <div class="offer-badge">STUDENT OFFER</div>
+                            <h3>30% OFF</h3>
+                            <p>For students with valid ID</p>
+                            <small>Show your student ID at counter</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Theatres Section -->
+                <div class="theatres-section">
+                    <h2 class="section-title">Popular Theatres</h2>
+                    <div class="theatres-grid" id="theatres-container">
+                        <!-- Theatres will be dynamically loaded here -->
+                    </div>
+                </div>
+
+                <!-- Features Section -->
+                <section class="features">
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3 class="feature-title">Easy Booking</h3>
+                            <p>Book tickets in just a few taps on any device</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <h3 class="feature-title">Best Offers</h3>
+                            <p>Get exclusive discounts and cashback on every booking</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <h3 class="feature-title">100+ Theatres</h3>
+                            <p>Wide selection of theatres across major cities</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <h3 class="feature-title">6 Languages</h3>
+                            <p>Movies in Tamil, Malayalam, Hindi, Kannada, Telugu & Marathi</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- Sign In Page -->
+        <section id="signin-page" class="auth-page" style="display: none;">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1>Sign In to CineHub</h1>
+                    <p>Welcome back! Please sign in to your account</p>
+                </div>
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <div class="auth-options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="remember">
+                            <label for="remember">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="go-to-signup">Sign Up</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sign Up Page -->
+        <section id="signup-page" class="auth-page" style="display: none;">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1>Create Account</h1>
+                    <p>Join CineHub to book movie tickets easily</p>
+                </div>
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" class="form-control" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" class="form-control" placeholder="Confirm your password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="go-to-signin">Sign In</a></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>CineHub</h3>
+                <p>India's leading movie ticket booking platform with 100+ theatres and 1000+ shows daily.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#" data-page="home">Movies</a></li>
+                    <li><a href="#" data-page="theatres">Theatres</a></li>
+                    <li><a href="#" data-page="events">Events</a></li>
+                    <li><a href="#" data-page="offers">Offers</a></li>
+                    <li><a href="#" data-page="gift-cards">Gift Cards</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Ticket Insurance</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Download App</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fab fa-google-play"></i> Google Play</a></li>
+                    <li><a href="#"><i class="fab fa-apple"></i> App Store</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 CineHub. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Movie Booking Modal -->
+    <div class="modal" id="booking-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Book Tickets</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tabs">
+                    <div class="tab-headers">
+                        <div class="tab-header active" data-tab="showtimes">Showtimes</div>
+                        <div class="tab-header" data-tab="seating">Seating</div>
+                        <div class="tab-header" data-tab="payment">Payment</div>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="showtimes-tab">
+                            <div id="showtimes-content">
+                                <!-- Showtimes will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="seating-tab">
+                            <div class="seat-selection">
+                                <div class="screen">SCREEN</div>
+                                <div class="seating-map" id="seating-map">
+                                    <!-- Seats will be generated here -->
+                                </div>
+                            </div>
+                            <div class="booking-summary">
+                                <h3>Booking Summary</h3>
+                                <div class="summary-item">
+                                    <span>Tickets:</span>
+                                    <span id="ticket-count">0</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Price per ticket:</span>
+                                    <span id="ticket-price">₹0</span>
+                                </div>
+                                <div class="summary-item summary-total">
+                                    <span>Total:</span>
+                                    <span id="total-price">₹0</span>
+                                </div>
+                                <button class="btn btn-primary" id="proceed-payment" style="width: 100%; margin-top: 1rem;">Proceed to Payment</button>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="payment-tab">
+                            <div id="payment-content">
+                                <!-- Payment options will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trailer Modal -->
+    <div class="modal" id="trailer-modal">
+        <div class="modal-content trailer-modal">
+            <div class="modal-header">
+                <h2 id="trailer-title">Movie Trailer</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="trailer-container" id="trailer-container">
+                    <!-- Trailer will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Updated movies data with REAL YouTube trailers
+        const moviesData = [
+            // Tamil Movies with REAL Trailers
+            { id: 1, title: "Ponniyin Selvan: Part 2", language: "tamil", genre: "Historical Drama", duration: "164 min", rating: "U/A", price: 200, image: "IMAGES/PONNIYINSELVAN.jpg", description: "The epic historical drama based on Kalki's novel about the Chola dynasty.", ratingValue: 8.5, trailer: "https://www.youtube.com/embed/EnhS3matIoU" },
+            { id: 2, title: "Vikram", language: "tamil", genre: "Action Thriller", duration: "175 min", rating: "U/A", price: 180, image: "IMAGES/VIKRAM.jpg", description: "A high-octane action thriller with an ensemble cast.", ratingValue: 8.8, trailer: "https://www.youtube.com/embed/OKBMCL-frPU" },
+            { id: 3, title: "Jailer", language: "tamil", genre: "Action Comedy", duration: "168 min", rating: "U/A", price: 190, image: "IMAGES/JAILER.jpg", description: "A retired jailer returns to action when his family is threatened.", ratingValue: 8.2, trailer: "https://www.youtube.com/embed/DxqZy2T8EN4" },
+            { id: 4, title: "Leo", language: "tamil", genre: "Action Thriller", duration: "164 min", rating: "U/A", price: 200, image: "IMAGES/LEO.jpg", description: "A peaceful cafe owner's past catches up with him.", ratingValue: 8.7, trailer: "https://www.youtube.com/embed/Po3jStA673E" },
+            { id: 5, title: "Maamannan", language: "tamil", genre: "Political Drama", duration: "138 min", rating: "U/A", price: 170, image: "IMAGES/MAAMANNA.jpg", description: "A political drama exploring caste dynamics and power.", ratingValue: 7.9, trailer: "https://www.youtube.com/embed/0mchcKpR2pk" },
+            { id: 6, title: "Good Night", language: "tamil", genre: "Comedy Drama", duration: "127 min", rating: "U", price: 150, image: "IMAGES/GOODNIGHT.jpg", description: "A heartwarming comedy about a man with chronic snoring issues.", ratingValue: 8.1, trailer: null },
+            { id: 7, title: "Por Thozhil", language: "tamil", genre: "Crime Thriller", duration: "138 min", rating: "U/A", price: 160, image: "IMAGES/PORTHOZHIL.jpg", description: "A rookie cop teams up with a veteran to solve a series of murders.", ratingValue: 8.4, trailer: null },
+            { id: 8, title: "Viduthalai Part 1", language: "tamil", genre: "Action Drama", duration: "154 min", rating: "U/A", price: 175, image: "IMAGES/VIDUTHALAI.jpg", description: "A gritty action drama about police and rebels.", ratingValue: 8.0, trailer: "https://www.youtube.com/embed/dxP1WUiqaEM" },
+            { id: 9, title: "Dada", language: "tamil", genre: "Romantic Drama", duration: "134 min", rating: "U", price: 155, image: "IMAGES/DADA.jpg", description: "A young father navigates the challenges of parenthood.", ratingValue: 7.8, trailer: null },
+            { id: 10, title: "Maaveeran", language: "tamil", genre: "Fantasy Action", duration: "152 min", rating: "U/A", price: 185, image: "IMAGES/MAAVERAN.jpg", description: "A common man gains special powers to fight corruption.", ratingValue: 8.3, trailer: "https://www.youtube.com/embed/E1oBOzE5yT4" },
+            
+            // Malayalam Movies with REAL Trailers
+            { id: 21, title: "2018", language: "malayalam", genre: "Disaster Drama", duration: "162 min", rating: "U", price: 180, image: "IMAGES/2018.jpg", description: "The story of Kerala's devastating 2018 floods and human resilience.", ratingValue: 9.1, trailer: "https://www.youtube.com/embed/Px7FCR2hM2o" },
+            { id: 22, title: "Romancham", language: "malayalam", genre: "Horror Comedy", duration: "138 min", rating: "U/A", price: 160, image: "IMAGES/ROMANCHMA'.jpg", description: "A group of bachelors experience supernatural events in their apartment.", ratingValue: 8.6, trailer: "https://www.youtube.com/embed/IRrQG1g2RZc" },
+            { id: 23, title: "Kannur Squad", language: "malayalam", genre: "Crime Thriller", duration: "172 min", rating: "U/A", price: 190, image: "IMAGES/KANNURSQUA.jpg", description: "A police squad's journey across India to catch criminals.", ratingValue: 8.9, trailer: "https://www.youtube.com/embed/J9U6DRHmrI4" },
+            { id: 24, title: "RDX", language: "malayalam", genre: "Action Drama", duration: "148 min", rating: "U/A", price: 175, image: "IMAGES/RDX.jpg", description: "Three friends reunite to protect their family from goons.", ratingValue: 8.4, trailer: "https://www.youtube.com/embed/7mkY3GZV6KE" },
+            { id: 25, title: "Neru", language: "malayalam", genre: "Courtroom Drama", duration: "156 min", rating: "U/A", price: 170, image: "IMAGES/NERU.jpg", description: "A blind woman fights for justice in a high-profile case.", ratingValue: 8.7, trailer: "https://www.youtube.com/embed/UlDDj3xwP9g" },
+            
+            // Hindi Movies with REAL Trailers
+            { id: 41, title: "Jawan", language: "hindi", genre: "Action Thriller", duration: "169 min", rating: "U/A", price: 250, image: "IMAGES/JAWAN.jpg", description: "A man dedicated to rectifying societal injustices.", ratingValue: 8.8, trailer: "https://www.youtube.com/embed/pydg5pZ-8N0" },
+            { id: 42, title: "Pathaan", language: "hindi", genre: "Action Spy", duration: "146 min", rating: "U/A", price: 240, image: "IMAGES/PATHAAN.jpg", description: "An Indian spy takes on a deadly terrorist group.", ratingValue: 8.5, trailer: "https://www.youtube.com/embed/vqu4z34wENw" },
+            { id: 43, title: "Gadar 2", language: "hindi", genre: "Action Drama", duration: "170 min", rating: "U/A", price: 220, image: "IMAGES/GADAR2.jpg", description: "The epic sequel to the iconic Gadar: Ek Prem Katha.", ratingValue: 8.2, trailer: "https://www.youtube.com/embed/mljj92tRwlk" },
+            { id: 44, title: "Animal", language: "hindi", genre: "Action Drama", duration: "204 min", rating: "A", price: 280, image: "IMAGES/ANIMAL.jpg", description: "A son's complex relationship with his father.", ratingValue: 8.1, trailer: "https://www.youtube.com/embed/8FkLRUJj-o0" },
+            { id: 45, title: "Rocky Aur Rani Kii Prem Kahaani", language: "hindi", genre: "Romantic Comedy", duration: "168 min", rating: "U/A", price: 230, image: "IMAGES/ROCKYERANI.jpg", description: "Two contrasting individuals fall in love despite family differences.", ratingValue: 7.9, trailer: "https://www.youtube.com/embed/Nx7NM615J6U" },
+            
+            // Kannada Movies with REAL Trailers
+            { id: 61, title: "Kantara", language: "kannada", genre: "Action Thriller", duration: "148 min", rating: "U/A", price: 180, image: "IMAGES/KANTARA.jpg", description: "A mystical thriller set in coastal Karnataka.", ratingValue: 9.2, trailer: "https://www.youtube.com/embed/ppYoIoW73PI" },
+            { id: 62, title: "KGF Chapter 2", language: "kannada", genre: "Action", duration: "168 min", rating: "U/A", price: 200, image: "IMAGES/KGF.jpg", description: "Rocky continues his rise as a kingpin in the gold mining world.", ratingValue: 8.7, trailer: "https://www.youtube.com/embed/JKa05nyUmuQ" },
+            { id: 63, title: "Vikrant Rona", language: "kannada", genre: "Mystery Thriller", duration: "148 min", rating: "U/A", price: 190, image: "IMAGES/VIKRANTRONA.jpg", description: "A police officer investigates mysterious deaths in a village.", ratingValue: 8.0, trailer: "https://www.youtube.com/embed/VV9SfpGRVFw" },
+            { id: 64, title: "Sapta Sagaradaache Ello", language: "kannada", genre: "Romantic Drama", duration: "156 min", rating: "U/A", price: 170, image: "IMAGES/SAAPTASAGADCHI4.jpg", description: "A poignant love story tested by circumstances.", ratingValue: 8.5, trailer: null },
+            
+            // Telugu Movies with REAL Trailers
+            { id: 81, title: "RRR", language: "telugu", genre: "Action Drama", duration: "187 min", rating: "U/A", price: 220, image: "IMAGES/RRR.jpg", description: "Two revolutionary friends fight against British rule.", ratingValue: 9.0, trailer: "https://www.youtube.com/embed/NgBoMJy386M" },
+            { id: 82, title: "Pushpa: The Rise", language: "telugu", genre: "Action Drama", duration: "179 min", rating: "U/A", price: 210, image: "IMAGES/PUSHPA.jpg", description: "A laborer rises in the red sandalwood smuggling business.", ratingValue: 8.3, trailer: "https://www.youtube.com/embed/Q1NKMPhP8PY" },
+            { id: 83, title: "Salaar", language: "telugu", genre: "Action Thriller", duration: "175 min", rating: "U/A", price: 230, image: "IMAGES/SALAAR.jpg", description: "A gang leader tries to keep a promise made to his dying friend.", ratingValue: 8.6, trailer: "https://www.youtube.com/embed/q3wP5pO8KpY" },
+            { id: 84, title: "Uppena", language: "telugu", genre: "Romantic Drama", duration: "152 min", rating: "U/A", price: 180, image: "IMAGES/UPPENA.jpg", description: "A fisherman's son falls in love with a wealthy landlord's daughter.", ratingValue: 7.8, trailer: "https://www.youtube.com/embed/HG2by_nwE0A" },
+            
+            // Marathi Movies
+            { id: 101, title: "Sarsenapati Hambirrao", language: "marathi", genre: "Historical Drama", duration: "142 min", rating: "U/A", price: 160, image: "IMAGES/SARANSPETI HAMBIRO.jpg", description: "The story of legendary Maratha warrior Hambirrao Mohite.", ratingValue: 8.4, trailer: null },
+            { id: 102, title: "Baipan Bhari Deva", language: "marathi", genre: "Drama", duration: "136 min", rating: "U", price: 150, image: "IMAGES/BAIPAN BHARUI.jpg", description: "Six sisters reunite to fulfill their mother's last wish.", ratingValue: 8.7, trailer: null },
+            { id: 103, title: "Ved", language: "marathi", genre: "Romantic Drama", duration: "148 min", rating: "U/A", price: 155, image: "IMAGES/VED.jpg", description: "A passionate love story with unexpected twists.", ratingValue: 8.2, trailer: null }
+        ];
+
+        // Sample data for theatres
+        const theatresData = [
+            { id: 1, name: "PVR Cinemas - Phoenix Marketcity", location: "Chennai", amenities: ["4K Projection", "Dolby Atmos", "Recliner Seats", "Food Court"], image: "https://images.unsplash.com/photo-1489599809505-f2d4cbd5a0c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 2, name: "INOX - Forum Mall", location: "Bengaluru", amenities: ["3D Screens", "Dolby Digital", "Cafe", "Wheelchair Access"], image: "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "Cinepolis - Nexus Mall", location: "Mumbai", amenities: ["IMAX", "4DX", "VIP Lounge", "Parking"], image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 4, name: "Sathyam Cinemas", location: "Chennai", amenities: ["Premium Sound", "Gold Class", "Restaurant", "Online Booking"], image: "https://images.unsplash.com/photo-1574267432553-4b4628081c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        // User favorites
+        let userFavorites = JSON.parse(localStorage.getItem('userFavorites')) || [];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMovies(moviesData);
+            loadTheatres(theatresData);
+            setupEventListeners();
+            updateFavoriteBadge();
+        });
+
+        // Function to load movies into the grid
+        function loadMovies(movies, page = 1, itemsPerPage = 12) {
+            const container = document.getElementById('movies-container');
+            container.innerHTML = '';
+            
+            movies.forEach(movie => {
+                const movieCard = createMovieCard(movie);
+                container.appendChild(movieCard);
+            });
+        }
+
+        // Function to create a movie card
+        function createMovieCard(movie) {
+            const card = document.createElement('div');
+            card.className = 'movie-card';
+            const isFavorite = userFavorites.includes(movie.id);
+            
+            card.innerHTML = `
+                <img src="${movie.image}" alt="${movie.title}" class="movie-image" onerror="this.src='https://via.placeholder.com/500x750/333333/ffffff?text=No+Image'">
+                ${movie.trailer ? `<button class="trailer-btn" data-id="${movie.id}" title="Watch Trailer">
+                    <i class="fas fa-play"></i>
+                </button>` : ''}
+                <button class="favorite-btn" data-id="${movie.id}" title="${isFavorite ? 'Remove from Favorites' : 'Add to Favorites'}">
+                    <i class="fas ${isFavorite ? 'fa-heart' : 'fa-heart'}"></i>
+                </button>
+                <div class="movie-content">
+                    <h3 class="movie-title">${movie.title}</h3>
+                    <div class="movie-meta">
+                        <span>${movie.language.toUpperCase()}</span>
+                        <span>${movie.duration}</span>
+                    </div>
+                    <p class="movie-description">${movie.description}</p>
+                    <div class="movie-footer">
+                        <div class="movie-rating">
+                            <i class="fas fa-star"></i>
+                            <span>${movie.ratingValue}/10</span>
+                        </div>
+                        <button class="btn btn-primary" data-id="${movie.id}">Book Tickets</button>
+                    </div>
+                </div>
+            `;
+            
+            // Style favorite button
+            const favoriteBtn = card.querySelector('.favorite-btn');
+            favoriteBtn.style.cssText = `
+                position: absolute;
+                top: 60px;
+                right: 10px;
+                background: rgba(0, 0, 0, 0.7);
+                color: ${isFavorite ? 'var(--highlight)' : 'white'};
+                border: none;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: var(--transition);
+                z-index: 2;
+            `;
+            
+            favoriteBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleFavorite(movie.id);
+                this.innerHTML = `<i class="fas fa-heart" style="color: ${userFavorites.includes(movie.id) ? 'var(--highlight)' : 'white'}"></i>`;
+                updateFavoriteBadge();
+            });
+            
+            // Add click events
+            card.querySelector('button[data-id]').addEventListener('click', function() {
+                openBookingModal(movie.id);
+            });
+            
+            if (movie.trailer) {
+                card.querySelector('.trailer-btn').addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    openTrailerModal(movie);
+                });
+            }
+            
+            return card;
+        }
+
+        // Function to load theatres
+        function loadTheatres(theatres) {
+            const container = document.getElementById('theatres-container');
+            container.innerHTML = '';
+            
+            theatres.forEach(theatre => {
+                const theatreCard = createTheatreCard(theatre);
+                container.appendChild(theatreCard);
+            });
+        }
+
+        function createTheatreCard(theatre) {
+            const card = document.createElement('div');
+            card.className = 'theatre-card';
+            card.innerHTML = `
+                <img src="${theatre.image}" alt="${theatre.name}" class="theatre-image">
+                <div class="theatre-content">
+                    <h3 class="theatre-name">${theatre.name}</h3>
+                    <div class="theatre-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>${theatre.location}</span>
+                    </div>
+                    <div class="theatre-amenities">
+                        ${theatre.amenities.map(amenity => `<span class="amenity">${amenity}</span>`).join('')}
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">View Shows</button>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Toggle favorite
+        function toggleFavorite(movieId) {
+            const index = userFavorites.indexOf(movieId);
+            if (index > -1) {
+                userFavorites.splice(index, 1);
+                showToast('Removed from favorites', 'error');
+            } else {
+                userFavorites.push(movieId);
+                showToast('Added to favorites!');
+            }
+            localStorage.setItem('userFavorites', JSON.stringify(userFavorites));
+        }
+
+        // Update favorite badge
+        function updateFavoriteBadge() {
+            const favoriteCount = userFavorites.length;
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Open trailer modal
+        function openTrailerModal(movie) {
+            document.getElementById('trailer-title').textContent = `${movie.title} - Trailer`;
+            document.getElementById('trailer-container').innerHTML = `
+                <iframe src="${movie.trailer}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            `;
+            document.getElementById('trailer-modal').style.display = 'block';
+        }
+
+        // Open booking modal
+        function openBookingModal(movieId) {
+            const movie = moviesData.find(m => m.id === movieId);
+            if (!movie) return;
+            
+            document.getElementById('modal-title').textContent = `Book Tickets - ${movie.title}`;
+            document.getElementById('booking-modal').style.display = 'block';
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('[id$="-page"]').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Update active nav link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Set active class on corresponding nav link
+            const activeLink = document.querySelector(`nav a[data-page="${pageId.replace('-page', '')}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('nav a, .footer-links a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    if (page) {
+                        showPage(page + '-page');
+                    }
+                });
+            });
+
+            // Auth buttons
+            document.getElementById('sign-in-btn').addEventListener('click', function() {
+                showPage('signin-page');
+            });
+
+            document.getElementById('sign-up-btn').addEventListener('click', function() {
+                showPage('signup-page');
+            });
+
+            document.getElementById('go-to-signup').addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('signup-page');
+            });
+
+            document.getElementById('go-to-signin').addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('signin-page');
+            });
+
+            // Close modals
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                });
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            });
+
+            // Language buttons
+            const languageButtons = document.querySelectorAll('.language-btn');
+            languageButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    languageButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    filterMovies();
+                });
+            });
+
+            // Search form
+            document.querySelector('.search-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                performSearch();
+            });
+        }
+
+        // Filter movies by language
+        function filterMovies() {
+            const activeLanguage = document.querySelector('.language-btn.active').dataset.language;
+            let filteredMovies = moviesData;
+            
+            if (activeLanguage !== 'all') {
+                filteredMovies = moviesData.filter(movie => movie.language === activeLanguage);
+            }
+            
+            loadMovies(filteredMovies);
+        }
+
+        // Perform search
+        function performSearch() {
+            const searchTerm = document.getElementById('search').value.toLowerCase();
+            const language = document.getElementById('language').value;
+            
+            let filteredMovies = moviesData;
+            
+            if (searchTerm) {
+                filteredMovies = filteredMovies.filter(movie => 
+                    movie.title.toLowerCase().includes(searchTerm) || 
+                    movie.description.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            if (language) {
+                filteredMovies = filteredMovies.filter(movie => movie.language === language);
+            }
+            
+            loadMovies(filteredMovies);
+        }
+    </script>
+</body>
+</html>
